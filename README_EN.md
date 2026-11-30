@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
+1.19.2 (2026-11-30): fixes a Windows memory-recorder regression that slowed dual-GPU sampling. RAM and VRAM recording, FSDP CPU offload, and existing launch settings are unchanged. See the [release notes and benchmarks](docs/releases/2026-11-30-windows-memory-recorder.en.md).
+
 1.19.1 (2026-11-26): supports MiniMax H3 Director at official revision `3cbc048` while retaining local cache-status, export-tail, and face-tracking fixes. Includes the spatially tiled SelfLift continuation fix and new per-segment export numbering. The dual-GPU runtime and launcher are unchanged. See the [release notes](docs/releases/2026-11-26-director-3cbc048.en.md) and [Director patch instructions](patches/director/README.md).
 
 For 1.19.0's official ComfyUI core and dual-V100 RelayVSR Flash migration, see the [upgrade notes](docs/releases/2026-11-24-relayvsr-production-migration.en.md) and [measured report](docs/reports/2026-11-24-relayvsr-production-migration.en.md).
@@ -61,7 +63,7 @@ This repository is derived from [Raylight](https://github.com/komikndr/raylight)
 
 - Upstream repository: <https://github.com/komikndr/raylight>
 - Upstream baseline: Raylight 1.9.0, commit `9a7c33d52b3d35e29f75ecff3c227de987f0d4cf`
-- Current branch version: 1.19.1; pre-adapter rollback tag: `v1.9.0-pre-mmh3director`
+- Current branch version: 1.19.2; pre-adapter rollback tag: `v1.9.0-pre-mmh3director`
 - License: Apache License 2.0
 - Current FSDP changes: [WINDOWS_FSDP_CHANGES.md](WINDOWS_FSDP_CHANGES.md)
 - Previous P2P/Ulysses changes: [WINDOWS_P2P_CHANGES.md](WINDOWS_P2P_CHANGES.md)

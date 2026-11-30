@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
+1.19.2（2026-11-30）：修复 Windows 内存记录器定期扫描进程工作集引起的双卡采样掉速。仍记录内存和显存，FSDP CPU 卸载和现有启动参数不变。见[实测及更新说明](docs/releases/2026-11-30-windows-memory-recorder.zh-CN.md)。
+
 1.19.1（2026-11-26）：适配 MiniMax H3 Director 官方基线 `3cbc048`，保留本地缓存检查、导出保尾和人脸跟踪补丁。支持新版 SelfLift 接续分块修复与分段导出编号；原有双卡和启动方式不变。见[中文升级说明](docs/releases/2026-11-26-director-3cbc048.zh-CN.md)和[Director 补丁重放说明](patches/director/README.md)。
 
 上一版 1.19.0 的官方 ComfyUI 核心及双卡 RelayVSR Flash 迁移见[升级说明](docs/releases/2026-11-24-relayvsr-production-migration.zh-CN.md)和[实测报告](docs/reports/2026-11-24-relayvsr-production-migration.zh-CN.md)。
@@ -71,7 +73,7 @@ ComfyUI 多 GPU worker，并结合 xDiT/xFuser、yunchang 和 FSDP 实现并行�
 - 上游仓库：<https://github.com/komikndr/raylight>
 - 本分支的上游基线：Raylight 1.9.0，提交
   `9a7c33d52b3d35e29f75ecff3c227de987f0d4cf`
-- 当前分支版本：1.19.1；适配器前回退标签：`v1.9.0-pre-mmh3director`
+- 当前分支版本：1.19.2；适配器前回退标签：`v1.9.0-pre-mmh3director`
 - 许可证：Apache License 2.0
 - 上一阶段 P2P/Ulysses 修改说明：[WINDOWS_P2P_CHANGES.md](WINDOWS_P2P_CHANGES.md)
 - FSDP 修改说明：[WINDOWS_FSDP_CHANGES.md](WINDOWS_FSDP_CHANGES.md)

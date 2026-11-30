@@ -1,4 +1,5 @@
 import json
+import os
 
 
 def test_capture_memory_snapshot_includes_physical_cuda_usage(monkeypatch):
@@ -14,11 +15,15 @@ def test_capture_memory_snapshot_includes_physical_cuda_usage(monkeypatch):
         (),
         {"total": 100, "available": 60, "used": 40},
     )()
-    monkeypatch.setattr(
-        memory_recorder.psutil,
-        "Process",
-        lambda: type("Process", (), {"memory_full_info": lambda self: process_memory})(),
-    )
+    class Process:
+        def memory_info(self):
+            return process_memory
+
+        def memory_full_info(self):
+            assert os.name != "nt", "Windows recorder must not scan the process working set for USS"
+            return process_memory
+
+    monkeypatch.setattr(memory_recorder.psutil, "Process", Process)
     monkeypatch.setattr(memory_recorder.psutil, "virtual_memory", lambda: system_memory)
     monkeypatch.setattr(memory_recorder, "_windows_commit_memory", lambda: {})
     monkeypatch.setattr(memory_recorder.torch.cuda, "is_available", lambda: True)
@@ -31,6 +36,10 @@ def test_capture_memory_snapshot_includes_physical_cuda_usage(monkeypatch):
 
     snapshot = memory_recorder.capture_memory_snapshot()
 
+    assert snapshot["process_rss_bytes"] == 10
+    assert snapshot["process_vms_bytes"] == 20
+    assert snapshot["process_private_bytes"] == 30
+    assert snapshot["process_pagefile_bytes"] == 40
     assert snapshot["cuda_device"] == 1
     assert snapshot["cuda_device_total_bytes"] == 10
     assert snapshot["cuda_device_free_bytes"] == 2

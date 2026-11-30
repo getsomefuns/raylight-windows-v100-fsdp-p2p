@@ -48,7 +48,9 @@ def _windows_commit_memory():
 
 
 def capture_memory_snapshot():
-    process_memory = psutil.Process().memory_full_info()
+    process = psutil.Process()
+    # Windows USS scans the working set while holding the GIL; we do not record USS.
+    process_memory = process.memory_info() if os.name == "nt" else process.memory_full_info()
     system = psutil.virtual_memory()
     payload = {
         "system_total_bytes": int(system.total),
